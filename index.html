@@ -26,6 +26,34 @@
             justify-content: center;
             align-items: center;
             padding: 25px 12px;
+
+            .btn-royal-gold {
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    background-size: 200% 200%;
+    color: #111;
+    border: none;
+    animation: goldGlow 4s ease infinite;
+}
+.btn-royal-gold .arrow { color: #111; }
+
+.btn-royal-navy     { background: linear-gradient(135deg, #1b2a4a, #0f172a); }
+.btn-royal-dark     { background: linear-gradient(135deg, #232931, #12161a); }
+.btn-royal-emerald  { background: linear-gradient(135deg, #134e4a, #064e3b); }
+.btn-royal-sapphire { background: linear-gradient(135deg, #1e3a8a, #0c4a6e); }
+
+.btn-facebook { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
+.btn-insta    { background: linear-gradient(135deg, #701a75, #9f1239, #854d0e); }
+.btn-tiktok   { background: linear-gradient(135deg, #18181b, #09090b); }
+.btn-website  { background: linear-gradient(135deg, #2dd4bf, #0f766e); }
+.btn-email    { background: linear-gradient(135deg, #854d0e, #713f12); }
+.btn-maps     { background: linear-gradient(135deg, #b45309, #78350f); }
+
+/* 5. حركة التوهج الذهبي */
+@keyframes goldGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
         }
 
         /* حاوية الكارت بتصميم زجاجي مع إطار برونزي لطيف */
@@ -229,7 +257,7 @@
         <!-- 4. البريد الإلكتروني -->
         <div class="section-title">البريد الإلكتروني</div>
 
-        <a href="https://www.alsebtain-eng.iq/" class="btn btn-email">
+        <a href="https://mail.google.com/mail/" class="btn btn-email">
             <span class="btn-icon">✉️</span>
             <span class="btn-text">إرسال بريد إلكتروني</span>
             <span class="arrow">◀</span>
