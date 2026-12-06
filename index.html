@@ -14,53 +14,38 @@
             font-family: 'Tajawal', sans-serif;
         }
 
-        /* خلفية الشاشة مع طبقة تعتيم وخلفية متناسقة مع الشعار */
+        /* خلفية الشاشة: الصورة ظاهرة مع تعتيم خفيف جداً (غيّر 0.12 أو احذف التدرج لإلغاء التعتيم) */
         body {
-            background-image: linear-gradient(rgba(15, 23, 30, 0.55), rgba(15, 23, 30, 0.55)), url('back.png');
+            background-image: linear-gradient(rgba(15, 23, 30, 0.12), rgba(15, 23, 30, 0.12)), url('back.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
+            background-color: #293843; /* لون احتياطي إذا تأخر تحميل الصورة */
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 25px 12px;
-            <div id="visit-box" style="position:fixed; top:12px; right:12px; z-index:9999;
-            padding:8px 14px; border-radius:12px; background:rgba(255,255,255,0.92);
-            border:1px solid #d8e0ee; box-shadow:0 2px 8px rgba(0,0,0,0.15);
-            font-family:inherit; direction:rtl; text-align:center; line-height:1.3;">
-            <div style="font-size:12px; color:#555;">👁️ عدد الزوار</div>
-            <div id="visit-count" style="font-size:18px; font-weight:bold; color:#1a4fa0;">...</div>
-            </div>
-            .btn-royal-gold {
-    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-    background-size: 200% 200%;
-    color: #111;
-    border: none;
-    animation: goldGlow 4s ease infinite;
-}
-.btn-royal-gold .arrow { color: #111; }
-
-.btn-royal-navy     { background: linear-gradient(135deg, #1b2a4a, #0f172a); }
-.btn-royal-dark     { background: linear-gradient(135deg, #232931, #12161a); }
-.btn-royal-emerald  { background: linear-gradient(135deg, #134e4a, #064e3b); }
-.btn-royal-sapphire { background: linear-gradient(135deg, #1e3a8a, #0c4a6e); }
-
-.btn-facebook { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
-.btn-insta    { background: linear-gradient(135deg, #701a75, #9f1239, #854d0e); }
-.btn-tiktok   { background: linear-gradient(135deg, #18181b, #09090b); }
-.btn-website  { background: linear-gradient(135deg, #2dd4bf, #0f766e); }
-.btn-email    { background: linear-gradient(135deg, #854d0e, #713f12); }
-.btn-maps     { background: linear-gradient(135deg, #b45309, #78350f); }
-
-/* 5. حركة التوهج الذهبي */
-@keyframes goldGlow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
         }
+
+        /* عدّاد الزوار - أعلى يمين الشاشة */
+        #visit-box {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 9999;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #d8e0ee;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            direction: rtl;
+            text-align: center;
+            line-height: 1.3;
+        }
+        #visit-box .label { font-size: 12px; color: #555; }
+        #visit-box .count { font-size: 18px; font-weight: bold; color: #1a4fa0; }
 
         /* حاوية الكارت بتصميم زجاجي مع إطار برونزي لطيف */
         .container {
@@ -75,14 +60,14 @@
             backdrop-filter: blur(8px);
         }
 
-        /* غلاف الهيدر مستوحى من لون الشعار الأزرق الرصاصي الداكن */
+        /* غلاف الهيدر */
         .cover-header {
             width: 100%;
             background: linear-gradient(135deg, #3d515e, #293843);
             display: flex;
             justify-content: center;
             align-items: center;
-            border-bottom: 4px solid #c08e5e; /* الشريط البرونزي الذهبي */
+            border-bottom: 4px solid #c08e5e;
         }
 
         .cover-header img {
@@ -97,7 +82,6 @@
             padding: 22px 20px 28px 20px;
         }
 
-        /* عناوين الأقسام باللون الأزرق الرصاصي والحد البرونزي */
         .section-title {
             font-size: 13.5px;
             color: #4d6370;
@@ -108,7 +92,6 @@
             letter-spacing: 0.3px;
         }
 
-        /* عناوين الفرعية للخانات */
         .sub-group-title {
             font-size: 12px;
             color: #2c3e48;
@@ -120,7 +103,6 @@
             border-right: 3px solid #6c828f;
         }
 
-        /* الأزرار التفاعلية بتدرجات الهوية البصرية للشعار */
         .btn {
             display: flex;
             align-items: center;
@@ -148,23 +130,16 @@
         .arrow { font-size: 12px; opacity: 0.7; transition: transform 0.2s; }
         .btn:hover .arrow { transform: translateX(-5px); opacity: 1; }
 
-        /* الألوان المصممة خصيصاً لتناسب هوية الشعار */
-        /* تدرج البرونزي / الذهبي */
         .btn-gold     { background: linear-gradient(135deg, #c08e5e, #a37244); }
-        
-        /* تدرج الأزرق الرصاصي الهندسي */
         .btn-slate    { background: linear-gradient(135deg, #6c828f, #4d6370); }
-        
-        /* تدرج الداكن الهندسي */
         .btn-dark     { background: linear-gradient(135deg, #3d515e, #273642); }
 
-        /* ألوان السوشيال ميديا مع المظهر الهندي الاحترافي */
         .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
         .btn-telegram { background: linear-gradient(135deg, #0088cc, #006699); }
         .btn-facebook { background: linear-gradient(135deg, #1877f2, #0d52b5); }
         .btn-insta    { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
         .btn-tiktok   { background: linear-gradient(135deg, #2d3748, #000000); }
-        .btn-website  { background: linear-gradient(135deg, #4d6370, #c08e5e); } /* دمج لونَي الشعار */
+        .btn-website  { background: linear-gradient(135deg, #4d6370, #c08e5e); }
         .btn-email    { background: linear-gradient(135deg, #a37244, #4d6370); }
         .btn-maps     { background: linear-gradient(135deg, #c08e5e, #5a6e7c); }
 
@@ -176,8 +151,14 @@
 </head>
 <body>
 
+<!-- عدّاد الزوار -->
+<div id="visit-box">
+    <div class="label">👁️ عدد الزوار</div>
+    <div class="count" id="visit-count">...</div>
+</div>
+
 <div class="container">
-    
+
     <!-- غلاف الهيدر -->
     <div class="cover-header">
         <img src="cover.png" alt="غلاف شركة السبطين للفحوصات الهندسية">
@@ -188,7 +169,6 @@
         <!-- 1. أرقام الاتصال والتواصل -->
         <div class="section-title">أرقام الاتصال والتواصل</div>
 
-        <!-- التواصل المباشر -->
         <div class="sub-group-title">📞 التواصل مع الإدارة</div>
         <a href="tel:+9647728732017" class="btn btn-gold">
             <span class="btn-icon">📞</span>
@@ -201,7 +181,6 @@
             <span class="arrow">◀</span>
         </a>
 
-        <!-- قسم النتائج -->
         <div class="sub-group-title">ℹ️ قسم النتائج</div>
         <a href="tel:+9647855002449" class="btn btn-dark">
             <span class="btn-icon">📞</span>
@@ -219,7 +198,6 @@
             <span class="arrow">◀</span>
         </a>
 
-        <!-- قسم الإستعلامات -->
         <div class="sub-group-title">🧪 الإستعلامات </div>
         <a href="tel:+9647801660055" class="btn btn-slate">
             <span class="btn-icon">📞</span>
@@ -280,6 +258,24 @@
 
     </div>
 </div>
+
+<!-- سكربت عدّاد الزوار -->
+<script>
+(async function () {
+  const el = document.getElementById("visit-count");
+  const base = "https://api.counterapi.dev/v1/alsebtain-site/visits";
+  try {
+    // يزيد العدّاد مرة واحدة فقط لكل متصفح، وبعدها يقرأ الرقم فقط
+    const firstVisit = !localStorage.getItem("alsebtain_counted");
+    const res = await fetch(firstVisit ? base + "/up" : base);
+    const data = await res.json();
+    if (firstVisit) localStorage.setItem("alsebtain_counted", "1");
+    el.textContent = Number(data.count).toLocaleString("ar-IQ");
+  } catch (e) {
+    el.textContent = "—";
+  }
+})();
+</script>
 
 </body>
 </html>
