@@ -358,7 +358,7 @@
         <!-- 4. البريد الإلكتروني -->
         <div class="section-title">البريد الإلكتروني</div>
         <!-- [تعديل 6-أ] mailto: يفتح تطبيق البريد المثبّت على جهاز الزائر بعنوان محدد،
-             بدل فتح Gmail عاماً. ⚠️ استبدل YOUR-EMAIL@example.com ببريد الشركة الحقيقي -->
+             بدل فتح Gmail عاماً. البريد مأخوذ من الموقع الرسمي alsebtain-eng.iq -->
         <a href="mailto:alsebtaineng.lab.co@gmail.com" class="btn btn-email btn-full">
             <span class="btn-icon"><i class="fa-solid fa-envelope"></i></span>
             <span class="btn-text">إرسال بريد إلكتروني</span>
@@ -402,13 +402,16 @@
 
   // [إصلاح العدّاد] خدمة counterapi v1 القديمة توقفت، فاستُبدلت بخدمة Abacus.
   // NS = اسم المجموعة، KEY = اسم العدّاد (يُنشأ تلقائياً أول زيارة).
-  const NS = "alsebtain-site", KEY = "visits";
+  // [بداية العدّاد] الرقم الذي تريد أن يبدأ منه العدّاد (غيّره متى شئت)
+  const START_FROM = 478;
+  // مفتاح جديد = عدّاد جديد يبدأ من الصفر داخلياً، ثم نضيف عليه START_FROM
+  const NS = "alsebtain-site", KEY = "visits-478";
   // عنوانان احتياطيان: إذا تعطل الأول يجرّب الثاني تلقائياً
   const HOSTS = ["https://abacus.jasoncameron.dev", "https://abacus.jsn.cam"];
 
   // يزيد العدّاد مرة واحدة فقط لكل متصفح ("hit")، وبعدها يقرأ الرقم فقط ("get")
   let counted = false;
-  try { counted = !!localStorage.getItem("alsebtain_counted_v2"); } catch (e) {}
+  try { counted = !!localStorage.getItem("alsebtain_counted_v3"); } catch (e) {}
   const action = counted ? "get" : "hit";
 
   let value = null;
@@ -433,8 +436,9 @@
   }
 
   if (value !== null) {
-    if (action === "hit") { try { localStorage.setItem("alsebtain_counted_v2", "1"); } catch (e) {} }
-    el.textContent = value.toLocaleString("ar-IQ");
+    if (action === "hit") { try { localStorage.setItem("alsebtain_counted_v3", "1"); } catch (e) {} }
+    // أول زيارة تعطي raw=1 فيظهر START_FROM تماماً (478)
+    el.textContent = (value + START_FROM - 1).toLocaleString("ar-IQ");
   } else {
     el.textContent = "—";   // لا نعرض "NaN" أبداً
   }
