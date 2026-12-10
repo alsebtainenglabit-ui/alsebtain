@@ -4,21 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شركة السبطين الهندسية الإنشائية</title>
-
-    <!-- [تعديل 5-د] معلومات المشاركة (Open Graph):
-         تجعل رابط الصفحة يظهر بصورة الغلاف والعنوان عند إرساله في واتساب وتلغرام وفيسبوك -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="شركة السبطين للفحوصات الهندسية">
-    <meta property="og:description" content="أرقام التواصل، قسم النتائج، الاستعلامات، والموقع على الخريطة">
-    <meta property="og:image" content="https://alsebtainenglabit-ui.github.io/alsebtain/cover.png">
-    <meta property="og:url" content="https://alsebtainenglabit-ui.github.io/alsebtain/">
-
     <!-- خط عربي حديث -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- [تعديل 2] مكتبة Font Awesome: أيقونات احترافية موحدة الشكل بدل الإيموجي -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <style>
         * {
             box-sizing: border-box;
@@ -27,11 +14,9 @@
             font-family: 'Tajawal', sans-serif;
         }
 
-        /* [تعديل 3-أ] الخلفية: تعتيم متدرج (خفيف في الأعلى وأغمق في الأسفل)
-           بدل التعتيم الموحد، فتظهر الصورة بوضوح ويبقى الكارت مقروءاً.
-           للتحكم: غيّر الرقمين 0.08 و 0.40 */
+        /* خلفية الشاشة: الصورة ظاهرة مع تعتيم خفيف جداً (غيّر 0.12 أو احذف التدرج لإلغاء التعتيم) */
         body {
-            background-image: linear-gradient(rgba(15, 23, 30, 0.08), rgba(15, 23, 30, 0.40)), url('back.png');
+            background-image: linear-gradient(rgba(15, 23, 30, 0.12), rgba(15, 23, 30, 0.12)), url('back.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -41,10 +26,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 25px 12px 90px 12px; /* مسافة سفلية إضافية حتى لا يغطي زر الواتساب العائم آخر المحتوى */
+            padding: 25px 12px;
         }
 
-        /* عدّاد الزوار - أعلى يمين الشاشة (بدون تغيير عن النسخة السابقة) */
+        /* عدّاد الزوار - أعلى يمين الشاشة */
         #visit-box {
             position: fixed;
             top: 12px;
@@ -62,9 +47,9 @@
         #visit-box .label { font-size: 12px; color: #555; }
         #visit-box .count { font-size: 18px; font-weight: bold; color: #1a4fa0; }
 
-        /* [تعديل 3-ب] الكارت: شفافية 0.92 بدل 0.98 ليظهر لون الخلفية خلفه بنعومة */
+        /* حاوية الكارت بتصميم زجاجي مع إطار برونزي لطيف */
         .container {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.98);
             max-width: 480px;
             width: 100%;
             border-radius: 22px;
@@ -84,6 +69,7 @@
             align-items: center;
             border-bottom: 4px solid #c08e5e;
         }
+
         .cover-header img {
             width: 100%;
             height: auto;
@@ -92,10 +78,12 @@
             display: block;
         }
 
-        .content { padding: 22px 20px 20px 20px; }
+        .content {
+            padding: 22px 20px 28px 20px;
+        }
 
         .section-title {
-            font-size: 14.5px;
+            font-size: 13.5px;
             color: #4d6370;
             margin: 20px 0 10px 0;
             font-weight: 700;
@@ -105,75 +93,47 @@
         }
 
         .sub-group-title {
-            font-size: 13px;
+            font-size: 12px;
             color: #2c3e48;
-            margin: 14px 0 7px 0;
+            margin: 12px 0 6px 0;
             font-weight: 700;
             background: #f2f5f7;
-            padding: 6px 10px;
+            padding: 5px 10px;
             border-radius: 6px;
             border-right: 3px solid #6c828f;
         }
 
-        /* [تعديل 4] الأزرار: خط 15px (بدل 13.5) وارتفاع أدنى 52px لسهولة الضغط بالإصبع */
         .btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 52px;
-            padding: 12px 16px;
+            padding: 13px 18px;
+            margin-bottom: 9px;
             border-radius: 12px;
             text-decoration: none;
             color: white;
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: 700;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
+
         .btn:hover, .btn:active {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             filter: brightness(1.06);
         }
 
-        /* [تعديل 2] تنسيق الأيقونات الجديدة (Font Awesome) */
-        .btn-icon { font-size: 19px; margin-left: 10px; width: 24px; text-align: center; }
-        .btn-text { flex-grow: 1; text-align: right; line-height: 1.3; }
+        .btn-icon { font-size: 18px; margin-left: 10px; }
+        .btn-text { flex-grow: 1; text-align: right; }
         .arrow { font-size: 12px; opacity: 0.7; transition: transform 0.2s; }
         .btn:hover .arrow { transform: translateX(-5px); opacity: 1; }
 
-        /* [تعديل 6-ب] الرقم الصغير تحت نص زر الاتصال ليعرف الزائر الرقم قبل الضغط */
-        .btn-text small {
-            display: block;
-            font-size: 11.5px;
-            font-weight: 400;
-            opacity: 0.85;
-            direction: ltr;       /* الأرقام تُكتب من اليسار لليمين */
-            text-align: right;
-        }
-
-        /* [تعديل 1-أ] صف مزدوج: زر الاتصال وزر الواتساب جنباً إلى جنب (عمودان متساويان)
-           هذا يقلل طول الصفحة تقريباً للنصف */
-        .btn-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-            margin-bottom: 9px;
-        }
-        .btn-row .btn { margin-bottom: 0; padding: 10px 12px; }
-        .btn-row .btn-icon { margin-left: 8px; }
-
-        /* زر مفرد بعرض كامل */
-        .btn-full { margin-bottom: 9px; }
-
-        /* [تعديل 1-ب] إبراز أزرار الإدارة: حجم أكبر قليلاً لأنها الأهم */
-        .btn-lg { min-height: 60px; font-size: 16px; }
-
-        /* ألوان الأزرار (بدون تغيير عن النسخة السابقة) */
         .btn-gold     { background: linear-gradient(135deg, #c08e5e, #a37244); }
         .btn-slate    { background: linear-gradient(135deg, #6c828f, #4d6370); }
         .btn-dark     { background: linear-gradient(135deg, #3d515e, #273642); }
+
         .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
         .btn-telegram { background: linear-gradient(135deg, #0088cc, #006699); }
         .btn-facebook { background: linear-gradient(135deg, #1877f2, #0d52b5); }
@@ -183,65 +143,6 @@
         .btn-email    { background: linear-gradient(135deg, #a37244, #4d6370); }
         .btn-maps     { background: linear-gradient(135deg, #c08e5e, #5a6e7c); }
 
-        /* [تعديل 5-ب] زر "حفظ جهة الاتصال" بتصميم مفرغ (إطار فقط) ليتميز عن بقية الأزرار */
-        .btn-outline {
-            background: transparent;
-            color: #3d515e;
-            border: 2px solid #c08e5e;
-            cursor: pointer;
-            width: 100%;
-            font-family: inherit;
-            margin-bottom: 9px;
-        }
-
-        /* [تعديل 5-ج] صندوق رمز QR (يظهر عند الضغط على الزر) */
-        #qr-box {
-            display: none;               /* مخفي افتراضياً */
-            text-align: center;
-            padding: 16px;
-            background: #fff;
-            border-radius: 12px;
-            border: 1px solid #e3e8ec;
-            margin-bottom: 9px;
-        }
-        #qr-box p { font-size: 12px; color: #4d6370; margin-top: 8px; }
-        #qr-code { display: inline-block; }
-
-        /* [تعديل 6-ج] تذييل الصفحة: الحقوق والسنة */
-        .footer {
-            text-align: center;
-            font-size: 12px;
-            color: #6c828f;
-            padding: 14px 10px 18px 10px;
-            border-top: 1px solid #e3e8ec;
-        }
-
-        /* [تعديل 5-أ] زر واتساب عائم: ثابت أسفل يسار الشاشة، يبقى ظاهراً أثناء التمرير
-           (وُضع في اليسار حتى لا يتعارض مع عدّاد الزوار في اليمين) */
-        .float-wa {
-            position: fixed;
-            bottom: 18px;
-            left: 18px;
-            z-index: 9998;
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: #fff;
-            font-size: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            animation: pulse 2.2s infinite;
-        }
-        @keyframes pulse {
-            0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-            70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
@@ -250,16 +151,11 @@
 </head>
 <body>
 
-<!-- عدّاد الزوار (بدون تغيير) -->
+<!-- عدّاد الزوار -->
 <div id="visit-box">
-    <div class="label"><i class="fa-regular fa-eye"></i> عدد الزوار</div>
+    <div class="label">👁️ عدد الزوار</div>
     <div class="count" id="visit-count">...</div>
 </div>
-
-<!-- [تعديل 5-أ] زر واتساب عائم يفتح محادثة مع الإدارة مباشرة -->
-<a href="https://wa.me/9647728732017" target="_blank" class="float-wa" aria-label="واتساب الإدارة">
-    <i class="fa-brands fa-whatsapp"></i>
-</a>
 
 <div class="container">
 
@@ -273,220 +169,112 @@
         <!-- 1. أرقام الاتصال والتواصل -->
         <div class="section-title">أرقام الاتصال والتواصل</div>
 
-        <!-- ===== الإدارة ===== -->
-        <div class="sub-group-title"><i class="fa-solid fa-user-tie"></i> التواصل مع الإدارة</div>
-        <!-- [تعديل 1] صف مزدوج (اتصال + واتساب) وبحجم كبير btn-lg
-             [تعديل 2] أيقونات Font Awesome بدل الإيموجي
-             [تعديل 6-ب] الرقم ظاهر تحت كلمة "اتصال" -->
-        <div class="btn-row">
-            <a href="tel:+9647728732017" class="btn btn-gold btn-lg">
-                <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
-                <span class="btn-text">اتصال<small>0772 873 2017</small></span>
-            </a>
-            <a href="https://wa.me/9647728732017" target="_blank" class="btn btn-whatsapp btn-lg">
-                <span class="btn-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                <span class="btn-text">واتساب<small>الإدارة</small></span>
-            </a>
-        </div>
+        <div class="sub-group-title">📞 التواصل مع الإدارة</div>
+        <a href="tel:+9647728732017" class="btn btn-gold">
+            <span class="btn-icon">📞</span>
+            <span class="btn-text">اتصال مباشر مع الإدارة</span>
+            <span class="arrow">◀</span>
+        </a>
+        <a href="https://wa.me/9647728732017" target="_blank" class="btn btn-whatsapp">
+            <span class="btn-icon">💬</span>
+            <span class="btn-text">واتساب الإدارة</span>
+            <span class="arrow">◀</span>
+        </a>
 
-        <!-- ===== النتائج ===== -->
-        <div class="sub-group-title"><i class="fa-solid fa-clipboard-check"></i> قسم النتائج</div>
-        <div class="btn-row">
-            <a href="tel:+9647855002449" class="btn btn-dark">
-                <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
-                <span class="btn-text">اتصال<small>0785 500 2449</small></span>
-            </a>
-            <a href="https://wa.me/9647855002449" target="_blank" class="btn btn-whatsapp">
-                <span class="btn-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                <span class="btn-text">واتساب<small>النتائج</small></span>
-            </a>
-        </div>
-        <!-- التلغرام بعرض كامل تحت الصف المزدوج -->
-        <a href="https://t.me/s_e_c24" target="_blank" class="btn btn-telegram btn-full">
-            <span class="btn-icon"><i class="fa-brands fa-telegram"></i></span>
+        <div class="sub-group-title">ℹ️ قسم النتائج</div>
+        <a href="tel:+9647855002449" class="btn btn-dark">
+            <span class="btn-icon">📞</span>
+            <span class="btn-text">اتصال مباشر مع النتائج</span>
+            <span class="arrow">◀</span>
+        </a>
+        <a href="https://wa.me/9647855002449" target="_blank" class="btn btn-whatsapp">
+            <span class="btn-icon">💬</span>
+            <span class="btn-text">واتساب النتائج</span>
+            <span class="arrow">◀</span>
+        </a>
+        <a href="https://t.me/s_e_c24" target="_blank" class="btn btn-telegram">
+            <span class="btn-icon">✈️</span>
             <span class="btn-text">تلغرام النتائج</span>
             <span class="arrow">◀</span>
         </a>
 
-        <!-- ===== الاستعلامات ===== -->
-        <div class="sub-group-title"><i class="fa-solid fa-flask"></i> الاستعلامات</div>
-        <div class="btn-row">
-            <a href="tel:+9647801660055" class="btn btn-slate">
-                <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
-                <span class="btn-text">اتصال<small>0780 166 0055</small></span>
-            </a>
-            <a href="https://wa.me/9647801660055" target="_blank" class="btn btn-whatsapp">
-                <span class="btn-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                <span class="btn-text">واتساب<small>الاستعلامات</small></span>
-            </a>
-        </div>
-
-        <!-- [تعديل 5-ب] زر حفظ جهات الاتصال: ينزّل ملف vCard يضيف أرقام الشركة لهاتف الزائر
-             (الوظيفة saveContact() في السكربت أسفل الصفحة) -->
-        <button type="button" class="btn btn-outline" onclick="saveContact()">
-            <span class="btn-icon"><i class="fa-solid fa-address-book"></i></span>
-            <span class="btn-text">حفظ أرقامنا في جهات الاتصال</span>
-        </button>
+        <div class="sub-group-title">🧪 الإستعلامات </div>
+        <a href="tel:+9647801660055" class="btn btn-slate">
+            <span class="btn-icon">📞</span>
+            <span class="btn-text">اتصال بالإستعلامات</span>
+            <span class="arrow">◀</span>
+        </a>
+        <a href="https://wa.me/9647801660055" target="_blank" class="btn btn-whatsapp">
+            <span class="btn-icon">💬</span>
+            <span class="btn-text">واتساب الإستعلامات</span>
+            <span class="arrow">◀</span>
+        </a>
 
         <!-- 2. وسائل التواصل الاجتماعي -->
         <div class="section-title">وسائل التواصل الاجتماعي</div>
 
-        <a href="https://www.facebook.com/alsebtayn/?locale=eu_ES" target="_blank" class="btn btn-facebook btn-full">
-            <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
+        <a href="https://www.facebook.com/alsebtayn/?locale=eu_ES" target="_blank" class="btn btn-facebook">
+            <span class="btn-icon">🌐</span>
             <span class="btn-text">صفحة الفيسبوك</span>
             <span class="arrow">◀</span>
         </a>
-        <a href="https://www.instagram.com/s_e_c24/" target="_blank" class="btn btn-insta btn-full">
-            <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
+        <a href="https://www.instagram.com/s_e_c24/" target="_blank" class="btn btn-insta">
+            <span class="btn-icon">📸</span>
             <span class="btn-text">صفحة الإنستغرام</span>
             <span class="arrow">◀</span>
         </a>
-        <a href="https://www.tiktok.com/@s_e_c24" target="_blank" class="btn btn-tiktok btn-full">
-            <span class="btn-icon"><i class="fa-brands fa-tiktok"></i></span>
+        <a href="https://www.tiktok.com/@s_e_c24" target="_blank" class="btn btn-tiktok">
+            <span class="btn-icon">🎵</span>
             <span class="btn-text">صفحة التيك توك</span>
             <span class="arrow">◀</span>
         </a>
 
         <!-- 3. الموقع الإلكتروني -->
         <div class="section-title">الموقع الإلكتروني</div>
-        <a href="https://www.alsebtain-eng.iq/" target="_blank" class="btn btn-website btn-full">
-            <span class="btn-icon"><i class="fa-solid fa-globe"></i></span>
+
+        <a href="https://www.alsebtain-eng.iq/" target="_blank" class="btn btn-website">
+            <span class="btn-icon">🖥️</span>
             <span class="btn-text">زيارة موقعنا الإلكتروني</span>
             <span class="arrow">◀</span>
         </a>
 
         <!-- 4. البريد الإلكتروني -->
         <div class="section-title">البريد الإلكتروني</div>
-        <!-- [تعديل 6-أ] mailto: يفتح تطبيق البريد المثبّت على جهاز الزائر بعنوان محدد،
-             بدل فتح Gmail عاماً. البريد مأخوذ من الموقع الرسمي alsebtain-eng.iq -->
-        <a href="mailto:alsebtaineng.lab.co@gmail.com" class="btn btn-email btn-full">
-            <span class="btn-icon"><i class="fa-solid fa-envelope"></i></span>
+
+        <a href="https://mail.google.com/mail/" class="btn btn-email">
+            <span class="btn-icon">✉️</span>
             <span class="btn-text">إرسال بريد إلكتروني</span>
             <span class="arrow">◀</span>
         </a>
 
         <!-- 5. الموقع الجغرافي -->
         <div class="section-title">الموقع الجغرافي</div>
-        <a href="https://maps.app.goo.gl/zmTv11anbeuNHsXq7" target="_blank" class="btn btn-maps btn-full">
-            <span class="btn-icon"><i class="fa-solid fa-location-dot"></i></span>
+
+        <a href="https://maps.app.goo.gl/zmTv11anbeuNHsXq7" target="_blank" class="btn btn-maps">
+            <span class="btn-icon">📍</span>
             <span class="btn-text">موقعنا على الخريطة (Google Maps)</span>
             <span class="arrow">◀</span>
         </a>
 
-        <!-- [تعديل 5-ج] زر عرض رمز QR للصفحة (للطباعة أو المسح بالهاتف) -->
-        <div class="section-title">مشاركة الصفحة</div>
-        <button type="button" class="btn btn-outline" onclick="toggleQR()">
-            <span class="btn-icon"><i class="fa-solid fa-qrcode"></i></span>
-            <span class="btn-text">عرض رمز QR للصفحة</span>
-        </button>
-        <div id="qr-box">
-            <div id="qr-code"></div>
-            <p>امسح الرمز بكاميرا الهاتف لفتح الصفحة</p>
-        </div>
-
-    </div>
-
-    <!-- [تعديل 6-ج] تذييل الحقوق، والسنة تتحدث تلقائياً من السكربت -->
-    <div class="footer">
-        © <span id="year"></span> شركة السبطين للفحوصات الهندسية — جميع الحقوق محفوظة
     </div>
 </div>
 
-<!-- مكتبة توليد رمز QR (تُستخدم في تعديل 5-ج) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<!-- سكربت عدّاد الزوار (بدون تغيير عن النسخة السابقة) -->
+<!-- سكربت عدّاد الزوار -->
 <script>
 (async function () {
   const el = document.getElementById("visit-count");
-
-  // [إصلاح العدّاد] خدمة counterapi v1 القديمة توقفت، فاستُبدلت بخدمة Abacus.
-  // NS = اسم المجموعة، KEY = اسم العدّاد (يُنشأ تلقائياً أول زيارة).
-  // [بداية العدّاد] الرقم الذي تريد أن يبدأ منه العدّاد (غيّره متى شئت)
-  const START_FROM = 478;
-  // مفتاح جديد = عدّاد جديد يبدأ من الصفر داخلياً، ثم نضيف عليه START_FROM
-  const NS = "alsebtain-site", KEY = "visits-478";
-  // عنوانان احتياطيان: إذا تعطل الأول يجرّب الثاني تلقائياً
-  const HOSTS = ["https://abacus.jasoncameron.dev", "https://abacus.jsn.cam"];
-
-  // يزيد العدّاد مرة واحدة فقط لكل متصفح ("hit")، وبعدها يقرأ الرقم فقط ("get")
-  let counted = false;
-  try { counted = !!localStorage.getItem("alsebtain_counted_v3"); } catch (e) {}
-  const action = counted ? "get" : "hit";
-
-  let value = null;
-  for (const host of HOSTS) {
-    try {
-      const res = await fetch(`${host}/${action}/${NS}/${KEY}`);
-      const data = await res.json();
-      // نقبل أكثر من اسم للحقل، ونتأكد أن النتيجة رقم فعلاً
-      const n = Number(data.value ?? data.count ?? (data.data && data.data.up_count));
-      if (Number.isFinite(n)) { value = n; break; }
-    } catch (e) { /* جرّب العنوان التالي */ }
-  }
-
-  if (value === null && action === "get") {
-    // إذا لم يكن العدّاد موجوداً بعد، ننشئه ونزيده
-    try {
-      const res = await fetch(`${HOSTS[0]}/hit/${NS}/${KEY}`);
-      const data = await res.json();
-      const n = Number(data.value);
-      if (Number.isFinite(n)) value = n;
-    } catch (e) {}
-  }
-
-  if (value !== null) {
-    if (action === "hit") { try { localStorage.setItem("alsebtain_counted_v3", "1"); } catch (e) {} }
-    // أول زيارة تعطي raw=1 فيظهر START_FROM تماماً (478)
-    el.textContent = (value + START_FROM - 1).toLocaleString("ar-IQ");
-  } else {
-    el.textContent = "—";   // لا نعرض "NaN" أبداً
+  const base = "https://api.counterapi.dev/v1/alsebtain-site/visits";
+  try {
+    // يزيد العدّاد مرة واحدة فقط لكل متصفح، وبعدها يقرأ الرقم فقط
+    const firstVisit = !localStorage.getItem("alsebtain_counted");
+    const res = await fetch(firstVisit ? base + "/up" : base);
+    const data = await res.json();
+    if (firstVisit) localStorage.setItem("alsebtain_counted", "1");
+    el.textContent = Number(data.count).toLocaleString("ar-IQ");
+  } catch (e) {
+    el.textContent = "—";
   }
 })();
-</script>
-
-<!-- سكربت التعديلات الجديدة -->
-<script>
-// [تعديل 6-ج] كتابة السنة الحالية في التذييل تلقائياً
-document.getElementById("year").textContent = new Date().getFullYear();
-
-// [تعديل 5-ب] إنشاء ملف جهة اتصال (vCard) وتنزيله ليحفظه الزائر في هاتفه
-function saveContact() {
-  const vcard = [
-    "BEGIN:VCARD",
-    "VERSION:3.0",
-    "FN:شركة السبطين للفحوصات الهندسية",
-    "ORG:شركة السبطين للفحوصات الهندسية",
-    "TEL;TYPE=WORK,VOICE:+9647728732017",   // الإدارة
-    "TEL;TYPE=WORK,VOICE:+9647855002449",   // النتائج
-    "TEL;TYPE=WORK,VOICE:+9647801660055",   // الاستعلامات
-    "URL:https://www.alsebtain-eng.iq/",
-    "END:VCARD"
-  ].join("\r\n");
-  const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "alsebtain.vcf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-// [تعديل 5-ج] إظهار/إخفاء رمز QR، ويُنشأ مرة واحدة فقط عند أول ضغطة
-let qrBuilt = false;
-function toggleQR() {
-  const box = document.getElementById("qr-box");
-  const show = box.style.display !== "block";
-  box.style.display = show ? "block" : "none";
-  if (show && !qrBuilt && window.QRCode) {
-    new QRCode(document.getElementById("qr-code"), {
-      text: "https://alsebtainenglabit-ui.github.io/alsebtain/",
-      width: 180,
-      height: 180
-    });
-    qrBuilt = true;
-  }
-}
 </script>
 
 </body>
