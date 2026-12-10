@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شركة السبطين الهندسية الإنشائية</title>
+    <title>شركة السبطين للفحوصات الهندسية</title>
 
     <!-- [تعديل 5-د] معلومات المشاركة (Open Graph):
          تجعل رابط الصفحة يظهر بصورة الغلاف والعنوان عند إرساله في واتساب وتلغرام وفيسبوك -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="شركة السبطين  الهندسية الإنشائية">
+    <meta property="og:title" content="شركة السبطين للفحوصات الهندسية">
     <meta property="og:description" content="أرقام التواصل، قسم النتائج، الاستعلامات، والموقع على الخريطة">
     <meta property="og:image" content="https://alsebtainenglabit-ui.github.io/alsebtain/cover.png">
     <meta property="og:url" content="https://alsebtainenglabit-ui.github.io/alsebtain/">
@@ -246,9 +246,22 @@
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
         }
+#lang-box{position:fixed;top:12px;left:12px;z-index:9999;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.92);border:1px solid #d8e0ee;box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:center;font-size:12px;color:#555}
+#lang-box button{border:0;border-radius:7px;padding:4px 8px;margin-top:3px;cursor:pointer;background:transparent;color:#1a4fa0;font-weight:700}
+#lang-box button.on{background:#1a4fa0;color:#fff}
+body{padding-top:80px}
+[dir=ltr] .section-title{border-right:0;border-left:4px solid #c08e5e;padding:0 0 0 10px}
+[dir=ltr] .sub-group-title{border-right:0;border-left:3px solid #6c828f}
+[dir=ltr] .btn-icon{margin:0 10px 0 0}
+[dir=ltr] .btn-text,[dir=ltr] .btn-text small{text-align:left}
+[dir=ltr] .arrow{transform:scaleX(-1)}
     </style>
 </head>
 <body>
+<div id="lang-box" dir="ltr">
+    <div><i class="fa-solid fa-language"></i> <span>اللغة</span></div>
+    <button type="button" data-lang="ar">عربي</button><button type="button" data-lang="en">English</button>
+</div>
 
 <!-- عدّاد الزوار (بدون تغيير) -->
 <div id="visit-box">
@@ -358,8 +371,8 @@
         <!-- 4. البريد الإلكتروني -->
         <div class="section-title">البريد الإلكتروني</div>
         <!-- [تعديل 6-أ] mailto: يفتح تطبيق البريد المثبّت على جهاز الزائر بعنوان محدد،
-             بدل فتح Gmail عاماً. ⚠️ استبدل YOUR-EMAIL@example.com ببريد الشركة الحقيقي -->
-        <a href="mailto:YOUR-EMAIL@example.com" class="btn btn-email btn-full">
+             بدل فتح Gmail عاماً. البريد مأخوذ من الموقع الرسمي alsebtain-eng.iq -->
+        <a href="mailto:alsebtaineng.lab.co@gmail.com" class="btn btn-email btn-full">
             <span class="btn-icon"><i class="fa-solid fa-envelope"></i></span>
             <span class="btn-text">إرسال بريد إلكتروني</span>
             <span class="arrow">◀</span>
@@ -399,16 +412,48 @@
 <script>
 (async function () {
   const el = document.getElementById("visit-count");
-  const base = "https://api.counterapi.dev/v1/alsebtain-site/visits";
-  try {
-    // يزيد العدّاد مرة واحدة فقط لكل متصفح، وبعدها يقرأ الرقم فقط
-    const firstVisit = !localStorage.getItem("alsebtain_counted");
-    const res = await fetch(firstVisit ? base + "/up" : base);
-    const data = await res.json();
-    if (firstVisit) localStorage.setItem("alsebtain_counted", "1");
-    el.textContent = Number(data.count).toLocaleString("ar-IQ");
-  } catch (e) {
-    el.textContent = "—";
+
+  // [إصلاح العدّاد] خدمة counterapi v1 القديمة توقفت، فاستُبدلت بخدمة Abacus.
+  // NS = اسم المجموعة، KEY = اسم العدّاد (يُنشأ تلقائياً أول زيارة).
+  // [بداية العدّاد] الرقم الذي تريد أن يبدأ منه العدّاد (غيّره متى شئت)
+  const START_FROM = 478;
+  // مفتاح جديد = عدّاد جديد يبدأ من الصفر داخلياً، ثم نضيف عليه START_FROM
+  const NS = "alsebtain-site", KEY = "visits-478";
+  // عنوانان احتياطيان: إذا تعطل الأول يجرّب الثاني تلقائياً
+  const HOSTS = ["https://abacus.jasoncameron.dev", "https://abacus.jsn.cam"];
+
+  // يزيد العدّاد مرة واحدة فقط لكل متصفح ("hit")، وبعدها يقرأ الرقم فقط ("get")
+  let counted = false;
+  try { counted = !!localStorage.getItem("alsebtain_counted_v3"); } catch (e) {}
+  const action = counted ? "get" : "hit";
+
+  let value = null;
+  for (const host of HOSTS) {
+    try {
+      const res = await fetch(`${host}/${action}/${NS}/${KEY}`);
+      const data = await res.json();
+      // نقبل أكثر من اسم للحقل، ونتأكد أن النتيجة رقم فعلاً
+      const n = Number(data.value ?? data.count ?? (data.data && data.data.up_count));
+      if (Number.isFinite(n)) { value = n; break; }
+    } catch (e) { /* جرّب العنوان التالي */ }
+  }
+
+  if (value === null && action === "get") {
+    // إذا لم يكن العدّاد موجوداً بعد، ننشئه ونزيده
+    try {
+      const res = await fetch(`${HOSTS[0]}/hit/${NS}/${KEY}`);
+      const data = await res.json();
+      const n = Number(data.value);
+      if (Number.isFinite(n)) value = n;
+    } catch (e) {}
+  }
+
+  if (value !== null) {
+    if (action === "hit") { try { localStorage.setItem("alsebtain_counted_v3", "1"); } catch (e) {} }
+    // أول زيارة تعطي raw=1 فيظهر START_FROM تماماً (478)
+    el.textContent = (value + START_FROM - 1).toLocaleString("ar-IQ");
+  } else {
+    el.textContent = "—";   // لا نعرض "NaN" أبداً
   }
 })();
 </script>
@@ -457,5 +502,26 @@ function toggleQR() {
 }
 </script>
 
+<script>
+(function(){
+const EN={"اللغة":"Language","عدد الزوار":"Visitors","أرقام الاتصال والتواصل":"Contact Numbers","التواصل مع الإدارة":"Management","اتصال":"Call","واتساب":"WhatsApp","الإدارة":"Management","قسم النتائج":"Results Department","النتائج":"Results","تلغرام النتائج":"Results on Telegram","الاستعلامات":"Inquiries","حفظ أرقامنا في جهات الاتصال":"Save our numbers to contacts","وسائل التواصل الاجتماعي":"Social Media","صفحة الفيسبوك":"Facebook Page","صفحة الإنستغرام":"Instagram Page","صفحة التيك توك":"TikTok Page","الموقع الإلكتروني":"Website","زيارة موقعنا الإلكتروني":"Visit our website","البريد الإلكتروني":"Email","إرسال بريد إلكتروني":"Send an email","الموقع الجغرافي":"Location","موقعنا على الخريطة (Google Maps)":"Find us on Google Maps","مشاركة الصفحة":"Share this page","عرض رمز QR للصفحة":"Show page QR code","امسح الرمز بكاميرا الهاتف لفتح الصفحة":"Scan with your phone camera to open the page","شركة السبطين للفحوصات الهندسية — جميع الحقوق محفوظة":"Al-Sebtain Engineering Testing Company — All rights reserved"};
+const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(EN[k])nodes.push([n,n.nodeValue,k]);}
+const count=document.getElementById("visit-count");
+function digits(en){const t=count.textContent;if(!/[0-9٠-٩]/.test(t))return;const v=Number(t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^0-9]/g,""));const o=v.toLocaleString(en?"en-US":"ar-IQ");if(o!==t)count.textContent=o;}
+let lang="ar";
+function set(l){lang=l;const en=l==="en";
+document.documentElement.lang=l;document.documentElement.dir=en?"ltr":"rtl";
+nodes.forEach(([n,o,k])=>n.nodeValue=en?o.replace(k,EN[k]):o);
+document.title=en?"Al-Sebtain Engineering Testing Company":"شركة السبطين للفحوصات الهندسية";
+document.getElementById("visit-box").dir=en?"ltr":"rtl";
+document.querySelectorAll("#lang-box button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+digits(en);try{localStorage.setItem("alsebtain_lang",l)}catch(e){}}
+document.querySelectorAll("#lang-box button").forEach(b=>b.onclick=()=>set(b.dataset.lang));
+new MutationObserver(()=>digits(lang==="en")).observe(count,{childList:true});
+let saved="ar";try{saved=localStorage.getItem("alsebtain_lang")||"ar"}catch(e){}
+set(saved==="en"?"en":"ar");
+})();
+</script>
 </body>
 </html>
